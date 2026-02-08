@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('../partials/head', { pagetitle: 'Homes' }) %>
+
+<body>
+
+<canvas id="particles"></canvas>
+
+<%- include('../partials/navbar', { pagetitle: 'Homes' }) %>
+
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<section class="hero">
+  <h1 id="title"></h1>
+  <p>Manage your listed homes</p>
+</section>
+
+<input
+  type="search"
+  placeholder="Search by home name or location"
+  onkeyup="searchHomes(this.value)"
+>
+
+<section class="grid">
+  <% if (!homes || homes.length === 0) { %>
+    <div class="empty">
+      <h2>No homes available</h2>
+    </div>
+  <% } else { %>
+
+    <% homes.forEach(item => { %>
+      <div class="card home-card">
+        <h2><%= item.homesname %></h2>
+        <h3><%= item.location %></h3>
+        <p>💲 <%= item.price %> / night</p>
+        <p>⭐ <%= item.rating %> / 5</p>
+
+        <img src="<%= item.photo %>" alt="<%= item.homesname %>">
+
+        <div class="actions">
+          <a
+            href="/host/edit-home/<%= item._id %>?editing=true"
+            class="btn secondary"
+          >
+            Edit
+          </a>
+
+          <form
+            action="/host/delete-home/<%= item._id %>"
+            method="POST"
+          >
+            <button class="btn danger" type="submit">
+              Delete
+            </button>
+          </form>
+        </div>
+      </div>
+    <% }) %>
+
+  <% } %>
+</section>
+
+<%- include('../partials/footer') %>
+
+<script>
+/* 🔤 TYPING EFFECT */
+const text = "Manage Your Homes";
+let i = 0;
+const title = document.getElementById("title");
+
+(function type() {
+  if (i < text.length) {
+    title.textContent += text.charAt(i++);
+    setTimeout(type, 120);
+  }
+})();
+
+/* 🌗 LIGHT / DARK MODE */
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+
+/* 🔍 SEARCH */
+function searchHomes(value) {
+  value = value.toLowerCase();
+  document.querySelectorAll(".home-card").forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(value)
+        ? ""
+        : "none";
+  });
+}
+
+/* 🌌 PARTICLES */
+const c = document.getElementById("particles");
+const ctx = c.getContext("2d");
+let w, h, particles = [];
+
+function resize() {
+  w = c.width = window.innerWidth;
+  h = c.height = window.innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2
+  });
+}
+
+(function draw() {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#00f2ff";
+
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+
+    p.y += 0.4;
+    if (p.y > h) p.y = 0;
+  });
+
+  requestAnimationFrame(draw);
+})();
+</script>
+
+</body>
+</html>

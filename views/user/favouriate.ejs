@@ -1,0 +1,43 @@
+<%- include('../partials/head', { pagetitle: "Favourite Homes" }) %>
+<%- include('../partials/navbar', { isLoggedIn, user }) %>
+
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<section class="hero">
+  <h1>Favourite Homes</h1>
+  <p>Your saved homes for quick access</p>
+</section>
+
+<section class="grid">
+  <% if (!homes || homes.length === 0) { %>
+    <div class="empty">
+      <h2>No favourite homes yet</h2>
+      <p>Start exploring and mark your favourite homes!</p>
+    </div>
+  <% } %>
+
+  <% homes.forEach(home => { %>
+    <div class="card home-card">
+      <% if (home.photo) { %>
+        <img src="/<%= home.photo %>" alt="<%= home.homesname %>">
+      <% } %>
+      <h2><%= home.homesname %></h2>
+      <h3>📍 <%= home.location %></h3>
+      <p>⭐ <%= home.rating %> / 5</p>
+      <p>₹ <%= home.price %> / night</p>
+
+      <div class="actions">
+        <a href="/home/<%= home._id %>" class="btn">View</a>
+        <form action="/favouriate/delete/<%= home._id %>" method="POST">
+          <button class="btn danger">Remove</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>
+
+<script>
+function toggleMode() { document.body.classList.toggle("light"); }
+</script>

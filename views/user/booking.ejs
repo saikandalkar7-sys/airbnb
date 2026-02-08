@@ -1,0 +1,47 @@
+<%- include('../partials/head', { pagetitle: "My Bookings" }) %>
+<%- include('../partials/navbar', { isLoggedIn, user }) %>
+
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<section class="hero">
+  <h1>My Bookings</h1>
+  <p>All your booked stays in one place</p>
+</section>
+
+<section class="grid">
+  <% if (!homes || homes.length === 0) { %>
+    <div class="empty">
+      <h2>No bookings yet</h2>
+      <p>Start exploring homes and book your perfect stay.</p>
+    </div>
+  <% } %>
+
+  <% homes.forEach(home => { %>
+    <div class="card home-card">
+      <% if (home.photo) { %>
+        <img src="/<%= home.photo %>" alt="<%= home.homesname %>">
+      <% } %>
+      <h2><%= home.homesname %></h2>
+      <h3>📍 <%= home.location %></h3>
+      <p>⭐ <%= home.rating %> / 5</p>
+      <p>₹ <%= home.price %> / night</p>
+
+      <div class="actions">
+        <a href="/home/<%= home._id %>" class="btn">View</a>
+        <a href="/pdf/<%= home._id %>" class="btn secondary">Invoice</a>
+        <form action="/booking/cancel/<%= home._id %>" method="POST" onsubmit="return confirm('Are you sure you want to cancel?');">
+          <button class="btn danger">Cancel</button>
+        </form>
+      </div>
+    </div>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>
+
+<script>
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+</script>
+

@@ -1,0 +1,117 @@
+<%- include('../partials/head', { pagetitle: 'Dashboard' }) %>
+
+<canvas id="particles"></canvas>
+
+<%- include('../partials/navbar', { isLoggedIn, user, currentPage: 'dashboard' }) %>
+
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<section class="hero">
+  <h1 id="title"></h1>
+  <p>Welcome back, <%= user ? user.name : 'Guest' %> 👋</p>
+</section>
+
+<input
+  type="search"
+  placeholder="Search homes by name or location"
+  onkeyup="searchHomes(this.value)"
+>
+
+<section class="grid">
+  <% if (!homes || homes.length === 0) { %>
+    <div class="empty">
+      <h2>No homes available</h2>
+      <p>Check back later for amazing stays</p>
+    </div>
+  <% } %>
+
+  <% homes.forEach(home => { %>
+    <div class="card home-card">
+      <img src="<%= home.photo %>" alt="<%= home.homesname %>">
+
+      <h2><%= home.homesname %></h2>
+      <p>📍 <%= home.location %></p>
+      <p>⭐ <%= home.rating %> / 5</p>
+      <p><strong>₹ <%= home.price %></strong> / night</p>
+
+      <div style="display:flex; gap:10px; margin-top:12px;">
+        
+      </div>
+    </div>
+  <% }) %>
+</section>
+
+<%- include('../partials/footer') %>
+
+<!-- 🔊 CLICK SOUND -->
+<audio id="clickSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3">
+</audio>
+
+<script>
+/* 🔤 TITLE TYPING */
+const text = "Explore Beautiful Homes";
+let i = 0;
+const title = document.getElementById("title");
+
+(function type() {
+  if (i < text.length) {
+    title.textContent += text[i++];
+    setTimeout(type, 120);
+  }
+})();
+
+/* 🔊 CLICK SOUND */
+document.querySelectorAll("a, button").forEach(el => {
+  el.addEventListener("click", () =>
+    document.getElementById("clickSound").play()
+  );
+});
+
+/* 🌗 DARK MODE */
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+
+/* 🌌 PARTICLES */
+const c = document.getElementById("particles");
+const ctx = c.getContext("2d");
+let w, h, p = [];
+
+function resize() {
+  w = c.width = innerWidth;
+  h = c.height = innerHeight;
+}
+resize();
+window.onresize = resize;
+
+for (let i = 0; i < 100; i++) {
+  p.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2
+  });
+}
+
+(function draw() {
+  ctx.clearRect(0, 0, w, h);
+  ctx.fillStyle = "#00f2ff";
+  p.forEach(pt => {
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+    ctx.fill();
+    pt.y += 0.5;
+    if (pt.y > h) pt.y = 0;
+  });
+  requestAnimationFrame(draw);
+})();
+
+/* 🔍 SEARCH */
+function searchHomes(value) {
+  value = value.toLowerCase();
+  document.querySelectorAll(".home-card").forEach(card => {
+    card.style.display =
+      card.textContent.toLowerCase().includes(value) ? "" : "none";
+  });
+}
+</script>

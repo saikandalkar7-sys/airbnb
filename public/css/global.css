@@ -1,0 +1,221 @@
+/* ================= VARIABLES ================= */
+:root {
+  --primary-gradient: linear-gradient(135deg, #ff0080, #00f2ff);
+  --secondary-gradient: linear-gradient(135deg, #7928ca, #ff0080);
+  --bg: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  --card-bg: rgba(255, 255, 255, 0.15);
+  --text-color: #ffffff;
+  --accent: #00f2ff;
+  --danger: #ff416c;
+}
+
+body.light {
+  --bg: linear-gradient(135deg, #fdfbfb, #ebedee);
+  --card-bg: #ffffff;
+  --text-color: #222222;
+  --accent: #0072ff;
+  --danger: #ff4b2b;
+}
+
+/* ================= GLOBAL RESET ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-color);
+  overflow-x: hidden;
+}
+
+/* ================= HERO ================= */
+.hero {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  background: var(--primary-gradient);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 4s infinite alternate;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-top: 10px;
+  opacity: 0.85;
+}
+
+/* ================= GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 40px;
+}
+
+/* ================= CARDS ================= */
+.card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  padding: 20px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(0, 242, 255, 0.5);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.card h2 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+}
+
+.card h3,
+.card p {
+  margin: 4px 0;
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+  display: inline-block;
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  background: var(--primary-gradient);
+  color: #ffffff;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 242, 255, 0.5);
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}
+
+.btn.danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.btn.danger:hover {
+  box-shadow: 0 8px 25px rgba(255, 65, 108, 0.7);
+}
+
+/* ================= FORMS ================= */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: none;
+  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--text-color);
+  font-size: 15px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+body.light input::placeholder,
+body.light textarea::placeholder {
+  color: #555;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 15px var(--accent);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  min-height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= EMPTY STATE ================= */
+.empty {
+  text-align: center;
+  padding: 80px 20px;
+  opacity: 0.8;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+}
+
+/* ================= SEARCH ================= */
+input[type="search"] {
+  display: block;
+  margin: 20px auto 40px;
+  width: min(90%, 360px);
+}
+
+/* ================= CANVAS ================= */
+canvas {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes gradientMove {
+  0% { background-position: 0%; }
+  100% { background-position: 100%; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+
+  .grid {
+    padding: 20px;
+    gap: 20px;
+  }
+}

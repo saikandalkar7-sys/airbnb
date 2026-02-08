@@ -1,0 +1,58 @@
+<%- include('../partials/head', { pagetitle }) %>
+
+<%- include('../partials/navbar', { user }) %>
+
+<section class="hero">
+  <h1 id="title"></h1>
+  <p>Your request status</p>
+</section>
+
+<section class="grid">
+  <div class="card" style="max-width:500px;margin:auto;text-align:center">
+
+    <% if (pagetitle) { %>
+      <h2><%= pagetitle %></h2>
+    <% } %>
+
+    <% if (message) { %>
+      <p style="margin-top:15px;font-size:1.1rem;">
+        <%= message %>
+      </p>
+    <% } %>
+
+    <div style="margin-top:25px;display:flex;gap:15px;justify-content:center;flex-wrap:wrap">
+      <a href="/" class="btn">🏠 Go Home</a>
+
+      <% if (retryUrl) { %>
+        <a href="<%= retryUrl %>" class="btn secondary">🔁 Try Again</a>
+      <% } %>
+    </div>
+
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
+
+<audio id="clickSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3">
+</audio>
+
+<script>
+/* 🔤 TYPING EFFECT */
+const text = "<%= pagetitle || 'Status' %>";
+let i = 0;
+const title = document.getElementById("title");
+(function type() {
+  if (i < text.length) {
+    title.textContent += text[i++];
+    setTimeout(type, 100);
+  }
+})();
+
+/* 🔊 CLICK SOUND */
+document.querySelectorAll("a, button").forEach(el =>
+  el.addEventListener("click", () =>
+    document.getElementById("clickSound").play()
+  )
+);
+</script>

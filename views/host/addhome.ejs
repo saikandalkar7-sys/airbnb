@@ -1,0 +1,96 @@
+<%- include('../partials/head', { pagetitle: editing ? 'Edit Home' : 'Add Home' }) %>
+
+<%- include('../partials/navbar', { currentPage: 'host' }) %>
+
+<section class="container" style="min-height:90vh;display:flex;justify-content:center;align-items:center">
+  <div class="card" style="max-width:420px;width:100%;text-align:center">
+
+    <h2 id="title"></h2>
+
+    <form
+      action="/host/<%= editing ? 'edit-home' : 'add-home' %>"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+
+      <input
+        type="text"
+        name="homesname"
+        placeholder="Enter home name"
+        required
+        value="<%= editing ? home.homesname : '' %>"
+      >
+
+      <input
+        type="number"
+        name="price"
+        placeholder="Enter price"
+        required
+        value="<%= editing ? home.price : '' %>"
+      >
+
+      <input
+        type="text"
+        name="location"
+        placeholder="Enter location"
+        required
+        value="<%= editing ? home.location : '' %>"
+      >
+
+      <input
+        type="number"
+        name="rating"
+        placeholder="Rating (1–5)"
+        min="1"
+        max="5"
+        required
+        value="<%= editing ? home.rating : '' %>"
+      >
+
+      <input type="file" name="photo" accept="image/*">
+
+      <% if (editing) { %>
+        <input type="hidden" name="id" value="<%= home._id %>">
+      <% } %>
+
+      <textarea
+        name="description"
+        placeholder="Enter description"
+        rows="4"
+      ><%= editing ? home.description : '' %></textarea>
+
+      <button type="submit" class="btn" style="width:100%;margin-top:10px">
+        <%= editing ? 'UPDATE HOME' : 'ADD HOME' %>
+      </button>
+
+    </form>
+
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
+
+<audio id="clickSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3">
+</audio>
+
+<script>
+/* 🔤 TYPING TITLE */
+const text = "<%= editing ? 'Edit Your Home' : 'Add Your Home' %>";
+let i = 0;
+const title = document.getElementById("title");
+
+(function type() {
+  if (i < text.length) {
+    title.textContent += text[i++];
+    setTimeout(type, 120);
+  }
+})();
+
+/* 🔊 CLICK SOUND */
+document.querySelectorAll("button, a").forEach(el =>
+  el.addEventListener("click", () =>
+    document.getElementById("clickSound").play()
+  )
+);
+</script>

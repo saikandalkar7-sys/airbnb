@@ -1,0 +1,105 @@
+<%- include('../partials/head', { pagetitle: home.home }) %>
+
+<canvas id="particles"></canvas>
+
+<%- include('../partials/navbar', { currentPage: 'homes' }) %>
+
+<div class="toggle" onclick="toggleMode()">🌗 Mode</div>
+
+<section class="hero">
+  <h1 id="title"></h1>
+  <p>Discover your perfect stay</p>
+</section>
+
+<section class="grid">
+  <div class="card home-card">
+
+    <% if (home.photo) { %>
+      <img src="/<%= home.photo %>" alt="<%= home.home %>">
+    <% } %>
+
+    <h2><%= home.home %></h2>
+    <p>📍 <%= home.location %></p>
+    <p>⭐ <%= home.rating %> / 5</p>
+    <p><strong>₹ <%= home.price %></strong> / night</p>
+
+    <form action="/booking" method="POST" style="margin-top:15px;">
+      <input type="hidden" name="homeId" value="<%= home._id %>">
+      <button type="submit" class="btn">
+        🏠 Book Now
+      </button>
+    </form>
+
+    <div style="margin-top:15px; display:flex; gap:15px; flex-wrap:wrap;">
+      <a href="/pdf/<%= home._id %>" class="btn secondary">
+        📄 Download PDF
+      </a>
+
+      <a href="/" class="btn outline">
+        ⬅ Back to Homes
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
+
+<!-- 🔊 CLICK SOUND -->
+<audio id="clickSound">
+  <source src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3">
+</audio>
+
+<script>
+/* 🔤 TITLE TYPING */
+const text = "Find Your Perfect Stay";
+let i = 0;
+const title = document.getElementById("title");
+(function type() {
+  if (i < text.length) {
+    title.textContent += text[i++];
+    setTimeout(type, 120);
+  }
+})();
+
+/* 🔊 CLICK SOUND */
+document.querySelectorAll("a, button").forEach(el =>
+  el.addEventListener("click", () =>
+    document.getElementById("clickSound").play()
+  )
+);
+
+/* 🌗 MODE */
+function toggleMode() {
+  document.body.classList.toggle("light");
+}
+
+/* 🌌 PARTICLES */
+const c = document.getElementById("particles");
+const ctx = c.getContext("2d");
+let w, h, p = [];
+
+function resize() {
+  w = c.width = innerWidth;
+  h = c.height = innerHeight;
+}
+resize();
+onresize = resize;
+
+for (let i = 0; i < 100; i++) {
+  p.push({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*2 });
+}
+
+(function draw() {
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="#00f2ff";
+  p.forEach(pt => {
+    ctx.beginPath();
+    ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2);
+    ctx.fill();
+    pt.y += 0.5;
+    if (pt.y > h) pt.y = 0;
+  });
+  requestAnimationFrame(draw);
+})();
+</script>
